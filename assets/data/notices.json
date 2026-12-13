@@ -1,0 +1,127 @@
+{
+  "server_time": "2026-12-12T09:00:00Z",
+  "notices": [
+    {
+      "id": "n_001",
+      "category": "classes",
+      "title_en": "Class rescheduled",
+      "title_bn": "ক্লাসের সময় পরিবর্তন",
+      "body_en": "Tomorrow's Math class moves from 4 PM to 5 PM.",
+      "body_bn": "আগামীকালের গণিত ক্লাস বিকাল ৪টার বদলে ৫টায় হবে।",
+      "published_at": "09:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_002",
+      "category": "general",
+      "title_en": "Holiday notice",
+      "title_bn": "ছুটির বিজ্ঞপ্তি",
+      "body_en": "Classes will be off on Monday for the national holiday.",
+      "body_bn": "জাতীয় ছুটির কারণে সোমবার ক্লাস বন্ধ থাকবে।",
+      "published_at": "11:59:59",
+      "is_read": true
+    },
+    {
+      "id": "n_003",
+      "category": "exams",
+      "title_en": "Exam reminder",
+      "title_bn": "পরীক্ষার অনুস্মারক",
+      "body_en": "Model Test 2 starts tomorrow at 10 AM. Be ready 10 minutes early.",
+      "body_bn": "মডেল টেস্ট ২ আগামীকাল সকাল ১০টায় শুরু হবে। ১০ মিনিট আগে প্রস্তুত থাকুন।",
+      "published_at": "16:00:01",
+      "is_read": false
+    },
+    {
+      "id": "n_004",
+      "category": "general",
+      "title_en": "App update available",
+      "title_bn": "অ্যাপের নতুন সংস্করণ এসেছে",
+      "body_en": "Update the app to get the latest fixes and features.",
+      "body_bn": "সর্বশেষ ফিক্স ও ফিচার পেতে অ্যাপ আপডেট করুন।",
+      "published_at": "17:30:00",
+      "is_read": true
+    },
+    {
+      "id": "n_005",
+      "category": "classes",
+      "title_en": "Live class recording available",
+      "title_bn": "লাইভ ক্লাসের রেকর্ডিং পাওয়া যাচ্ছে",
+      "body_en": "Yesterday's English class recording is now available.",
+      "body_bn": "গতকালের ইংরেজি ক্লাসের রেকর্ডিং এখন পাওয়া যাচ্ছে।",
+      "published_at": "19:00:00",
+      "is_read": true
+    },
+    {
+      "id": "n_006",
+      "category": "exams",
+      "title_en": "Midterm result published",
+      "title_bn": "মিডটার্ম ফলাফল প্রকাশিত",
+      "body_en": "Your midterm results are now available on the student portal. Collect the signed copy from the exam office.",
+      "body_bn": "আপনার মিডটার্ম ফলাফল এখন শিক্ষার্থী পোর্টালে উপলব্ধ। পরীক্ষা অফিস থেকে স্বাক্ষরিত কপি সংগ্রহ করুন।",
+      "published_at": "08:15:00",
+      "is_read": false,
+      "attachment_url": "https://example.edu/results/midterm.pdf"
+    },
+    {
+      "id": "n_007",
+      "category": "general",
+      "title_en": "Library hours extended",
+      "title_bn": "লাইব্রেরির সময় বাড়ানো হলো",
+      "body_en": "The library will stay open until 10 PM during the exam week.",
+      "body_bn": "পরীক্ষা সপ্তাহে লাইব্রেরি রাত ১০টা পর্যন্ত খোলা থাকবে।",
+      "published_at": "10:05:00",
+      "is_read": false
+    },
+    {
+      "id": "n_008",
+      "category": "classes",
+      "title_en": "Guest lecture tomorrow",
+      "title_bn": "আগামীকাল অতিথি বক্তৃতা",
+      "body_en": "A guest lecture on user-centred design will be held in the main hall at 2 PM.",
+      "body_bn": "ব্যবহারকারী-কেন্দ্রিক নকশা বিষয়ক অতিথি বক্তৃতা আগামীকাল দুপুর ২টায় মূল মিলনায়তনে অনুষ্ঠিত হবে।",
+      "published_at": "12:20:00",
+      "is_read": false,
+      "attachment_url": "https://example.edu/events/guest-lecture"
+    },
+    {
+      "id": "n_009",
+      "category": "exams",
+      "title_en": "Syllabus updated",
+      "title_bn": "পাঠ্যক্রম হালনাগাদ",
+      "body_en": "The final syllabus for this term has been updated. Please check your course page.",
+      "body_bn": "এই সেমিস্টারের চূড়ান্ত পাঠ্যক্রম হালনাগাদ করা হয়েছে। অনুগ্রহ করে আপনার কোর্স পেজ দেখুন।",
+      "published_at": "14:10:00",
+      "is_read": true
+    },
+    {
+      "id": "n_010",
+      "category": "general",
+      "title_en": "Campus clean-up drive",
+      "title_bn": "ক্যাম্পাস পরিচ্ছন্নতা কর্মসূচি",
+      "body_en": "Join the campus clean-up drive this Friday at 7 AM. Volunteers get a certificate.",
+      "body_bn": "এই শুক্রবার সকাল ৭টায় ক্যাম্পাস পরিচ্ছন্নতা কর্মসূচিতে যোগ দিন। স্বেচ্ছাসেবকরা সনদ পাবেন।",
+      "published_at": "15:45:00",
+      "is_read": false
+    },
+    {
+      "id": "n_011",
+      "category": "classes",
+      "title_en": "Assignment deadline extended",
+      "title_bn": "অ্যাসাইনমেন্টের সময় বাড়ানো হলো",
+      "body_en": "The deadline for Assignment 3 is extended to Sunday night. No late fee will be charged.",
+      "body_bn": "অ্যাসাইনমেন্ট ৩-এর শেষ সময় রবিবার রাত পর্যন্ত বাড়ানো হলো। কোনো বিলম্ব ফি দিতে হবে না।",
+      "published_at": "18:30:00",
+      "is_read": false
+    },
+    {
+      "id": "n_012",
+      "category": "general",
+      "title_en": "New semester starts Monday",
+      "title_bn": "নতুন সেমিস্টার সোমবার শুরু",
+      "body_en": "The new semester begins on Monday. Check the notice board for your class schedule.",
+      "body_bn": "নতুন সেমিস্টার সোমবার শুরু হবে। আপনার ক্লাসের সময়সূচির জন্য নোটিশ বোর্ড দেখুন।",
+      "published_at": "20:00:00",
+      "is_read": true
+    }
+  ]
+}
