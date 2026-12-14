@@ -1,5 +1,7 @@
 # Notice Board — Notice 101 Assessment
 
+<img src="assets/icon/app_icon.png" width="96" height="96" alt="Notice Board app icon">
+
 > **Live demo:** https://talhaj-26.github.io/notice-board/
 > **Repository:** https://github.com/talhaj-26/notice-board
 
