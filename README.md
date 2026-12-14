@@ -88,7 +88,7 @@ Mock API-র স্বাভাবিক বিলম্ব **~০.৫ সেক
 - আলাদা detail screen নেই — ব্রিফেই “in place” expansion চেয়েছে; `go_router`-এ একটি `/notices` route আছে (এবং `/` → redirect)।
 - Real connectivity plugin ব্যবহার করিনি; mock API-র সাথে deterministic offline switch বেশি নির্ভরযোগ্য।
 - Attachment chip শুধু তথ্য দেখায়; লিংক খোলার জন্য `url_launcher` যোগ করিনি।
-- ছোট 성 демো-র জন্য pagination, search, sort, notifications permission, push service যোগ করিনি।
+- ছোট ডেমো-র জন্য pagination, search, sort, notifications permission, push service যোগ করিনি।
 
 ---
 
@@ -102,7 +102,7 @@ Mock API-র স্বাভাবিক বিলম্ব **~০.৫ সেক
 
 ## ৭। স্ক্রিনশট ও ভিডিও
 
-`assets/../screenshots/` ফোল্ডারে (প্রকল্পের root-এ `screenshots/`):
+প্রকল্পের root-এর `screenshots/` ফোল্ডারে:
 
 | ফাইল | অবস্থা |
 |---|---|
