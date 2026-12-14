@@ -1,0 +1,64 @@
+# AI Usage Log
+
+এই প্রকল্পটি OpenCode-এর AI coding agent দিয়ে তৈরি। নিচে AI-কে দেওয়া প্রম্পটগুলো ক্রমানুসারে এক করে লেখা আছে (ব্রিফের deliverable: “All prompts in a file one by one”)।
+
+---
+
+## Prompt 1 — ব্যবহারকারীর মূল অনুরোধ (verbatim)
+
+```
+F:\JAVA - 71\App Development\Flutter\product_engineer
+
+first you analysis the Assessment Brief file
+then make the actual project on the basis of requirments of assessment.
+
+shompurno project ta shes kore amake final complete report deo, Bangla language e.
+Attached file: `C:\Users\B-9\Desktop\Assessment Brief.pdf`
+```
+
+---
+
+## Prompt 2 — ব্রিফ বিশ্লেষণের কাজ (agent task)
+
+```
+Read C:\Users\B-9\Desktop\Assessment Brief.pdf, extract every requirement
+(screens, states, features, stack, folder rules, deliverables) and summarise
+them before writing any code.
+```
+
+**ফলাফল:**PDF text বের করা হয় (pdf-parse), ৪ পৃষ্ঠার ব্রিফ থেকে স্ক্রিন, Loading/Empty/Error states, mock API endpoints, optimistic rollback, persistence, stack rules ও deliverables চিহ্নিত করা হয়।
+
+---
+
+## Prompt 3 — প্রকল্প বাস্তবায়নের কাজ (agent task)
+
+```
+Build the complete Flutter app in F:\JAVA - 71\App Development\Flutter\product_engineer
+following the brief: Flutter/Dart 3, flutter_riverpod + riverpod_annotation codegen,
+go_router, dio, freezed, easy_localization (en/bn), feature folders
+features/notices/{data,domain,presentation}, theme tokens, light/dark,
+mock JSON with 12 notices, debug fail switches, optimistic mark-as-read with
+rollback and double-tap protection, pull-to-refresh, skeletons, empty/error
+views, local persistence of read flags, screenshots and a 30-second recording.
+```
+
+**ফলাফল:** core + data + domain + presentation layers তৈরি; codegen চালানো; `flutter analyze` clean; 7 টি টেস্ট পাস; web build success; ১০টি স্ক্রিনশট ও ২৯.৩৫ সেকেন্ডের ভিডিও তৈরি।
+
+---
+
+## Prompt 4 — যাচাই ও ডকুমেন্টেশন (agent task)
+
+```
+Verify loading (5s skeleton), empty, error+retry, save-failure rollback,
+mark-all, category filter, language toggle, light/dark theme and read-state
+persistence after restart. Then write README.md and this AI usage log, and
+create three meaningful git commits.
+```
+
+**ফলাফল:** সব অবস্থা ব্রাউজারে যাচাই করা হয়; কোল্ড-স্টার্টে read flag প্রয়োগের একটি বাগ (`applyReadFlags` আগে `ensureLoaded()` না করা) ধরে ঠিক করা হয়; README, log, screenshots ও git commits সম্পন্ন।
+
+---
+
+### মন্তব্য
+
+বাস্তব ব্যবহারকারীর পক্ষ থেকে শুধু **Prompt 1** এসেছে। Prompt 2–4 হলো সেই একই অনুরোধ পূরণের জন্য agent-এর অভ্যন্তরীণ কাজের নির্দেশনা, স্বচ্ছতার জন্য এখানে লেখা হলো। কোনো বাহ্যিক AI API/key ব্যবহার করা হয়নি; সব কাজ agent নিজেই করেছে।
