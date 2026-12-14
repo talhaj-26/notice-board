@@ -27,11 +27,13 @@ class MockNoticesAdapter implements HttpClientAdapter {
   final Future<String> Function() loadAsset;
 
   List<Map<String, dynamic>>? _records;
+  String _serverTime = '';
   final Map<String, bool> _readFlags = {};
 
   Future<void> ensureLoaded() async {
     if (_records != null) return;
     final decoded = jsonDecode(await loadAsset()) as Map<String, dynamic>;
+    _serverTime = decoded['server_time'] as String? ?? '';
     final list = decoded['notices'] as List<dynamic>;
     _records = list
         .map((item) => Map<String, dynamic>.from(item as Map<String, dynamic>))
@@ -82,14 +84,14 @@ class MockNoticesAdapter implements HttpClientAdapter {
         throw const MockServerException();
       }
       final unreadOnly = options.queryParameters['filter'] == 'unread';
-      final notices = _records!
-          .where((record) => !unreadOnly || !_isRead(record))
-          .map(_visibleRecord)
-          .toList(growable: false);
-      return _ok({
-        'server_time': '2026-12-12T09:00:00Z',
-        'notices': notices,
-      });
+      final isEmpty = DebugSettings.instance.emptyFeed.value;
+      final notices = isEmpty
+          ? const <Map<String, dynamic>>[]
+          : _records!
+                .where((record) => !unreadOnly || !_isRead(record))
+                .map(_visibleRecord)
+                .toList(growable: false);
+      return _ok({'server_time': _serverTime, 'notices': notices});
     }
 
     if (method == 'POST' &&
@@ -143,20 +145,20 @@ class MockNoticesAdapter implements HttpClientAdapter {
   }
 
   ResponseBody _ok(Map<String, dynamic> payload) => ResponseBody.fromString(
-        jsonEncode(payload),
-        200,
-        headers: {
-          Headers.contentTypeHeader: [Headers.jsonContentType],
-        },
-      );
+    jsonEncode(payload),
+    200,
+    headers: {
+      Headers.contentTypeHeader: [Headers.jsonContentType],
+    },
+  );
 
   ResponseBody _notFound() => ResponseBody.fromString(
-        jsonEncode({'message': 'not found'}),
-        404,
-        headers: {
-          Headers.contentTypeHeader: [Headers.jsonContentType],
-        },
-      );
+    jsonEncode({'message': 'not found'}),
+    404,
+    headers: {
+      Headers.contentTypeHeader: [Headers.jsonContentType],
+    },
+  );
 
   @override
   void close({bool force = false}) {}

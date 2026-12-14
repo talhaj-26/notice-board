@@ -25,7 +25,9 @@ class NoticesRepositoryImpl implements NoticesRepository {
   }
 
   @override
-  Future<NoticesFeed> fetchNotices({NoticeFilter filter = NoticeFilter.all}) async {
+  Future<NoticesFeed> fetchNotices({
+    NoticeFilter filter = NoticeFilter.all,
+  }) async {
     try {
       await hydrateReadFlags();
       final model = await _api.fetchNotices(filter: filter);

@@ -32,8 +32,8 @@ class NoticeCard extends StatelessWidget {
       elevation: expanded
           ? AppElevation.opened
           : unread
-              ? AppElevation.unread
-              : AppElevation.resting,
+          ? AppElevation.unread
+          : AppElevation.resting,
       surfaceTintColor: unread ? colors.primary.withValues(alpha: 0.08) : null,
       child: InkWell(
         onTap: onTap,
@@ -55,16 +55,20 @@ class NoticeCard extends StatelessWidget {
                         Expanded(
                           child: Text(
                             title,
-                            style: (unread
-                                    ? theme.textTheme.titleMedium
-                                    : theme.textTheme.bodyLarge)
-                                ?.copyWith(
-                              fontWeight:
-                                  unread ? FontWeight.w700 : FontWeight.w500,
-                              color: unread
-                                  ? colors.onSurface
-                                  : colors.onSurface.withValues(alpha: 0.65),
-                            ),
+                            style:
+                                (unread
+                                        ? theme.textTheme.titleMedium
+                                        : theme.textTheme.bodyLarge)
+                                    ?.copyWith(
+                                      fontWeight: unread
+                                          ? FontWeight.w700
+                                          : FontWeight.w500,
+                                      color: unread
+                                          ? colors.onSurface
+                                          : colors.onSurface.withValues(
+                                              alpha: 0.65,
+                                            ),
+                                    ),
                           ),
                         ),
                         if (unread) const _NewBadge(),
@@ -213,9 +217,9 @@ class _NewBadge extends StatelessWidget {
   }
 
   TextStyle themeLabel(Color color) => TextStyle(
-        fontSize: 10,
-        fontWeight: FontWeight.w800,
-        letterSpacing: 0.6,
-        color: color,
-      );
+    fontSize: 10,
+    fontWeight: FontWeight.w800,
+    letterSpacing: 0.6,
+    color: color,
+  );
 }

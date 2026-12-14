@@ -34,9 +34,10 @@ class _SkeletonNoticeListState extends State<SkeletonNoticeList>
     final shimmer = colors.surfaceContainerHighest;
 
     return FadeTransition(
-      opacity: Tween<double>(begin: 0.45, end: 1).animate(
-        CurvedAnimation(parent: _controller, curve: Curves.easeInOut),
-      ),
+      opacity: Tween<double>(
+        begin: 0.45,
+        end: 1,
+      ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeInOut)),
       child: ListView.separated(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.lg,
@@ -80,7 +81,7 @@ class _SkeletonNoticeListState extends State<SkeletonNoticeList>
   }
 
   BoxDecoration _box(Color color) => BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(AppRadius.sm),
-      );
+    color: color,
+    borderRadius: BorderRadius.circular(AppRadius.sm),
+  );
 }

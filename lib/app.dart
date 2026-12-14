@@ -11,10 +11,7 @@ final GoRouter _router = GoRouter(
   initialLocation: '/notices',
   routes: [
     GoRoute(path: '/', redirect: (_, _) => '/notices'),
-    GoRoute(
-      path: '/notices',
-      builder: (_, _) => const NoticesScreen(),
-    ),
+    GoRoute(path: '/notices', builder: (_, _) => const NoticesScreen()),
   ],
 );
 

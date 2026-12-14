@@ -19,7 +19,7 @@ sealed class NoticesFeedModel with _$NoticesFeedModel {
 
 extension NoticesFeedModelX on NoticesFeedModel {
   NoticesFeed toEntity() => NoticesFeed(
-        serverTime: serverTime,
-        notices: notices.map((model) => model.toEntity()).toList(),
-      );
+    serverTime: serverTime,
+    notices: notices.map((model) => model.toEntity()).toList(),
+  );
 }

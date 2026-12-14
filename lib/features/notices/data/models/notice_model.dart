@@ -26,14 +26,14 @@ sealed class NoticeModel with _$NoticeModel {
 
 extension NoticeModelX on NoticeModel {
   Notice toEntity() => Notice(
-        id: id,
-        category: category,
-        titleEn: titleEn,
-        titleBn: titleBn,
-        bodyEn: bodyEn,
-        bodyBn: bodyBn,
-        publishedAt: publishedAt,
-        isRead: isRead,
-        attachmentUrl: attachmentUrl,
-      );
+    id: id,
+    category: category,
+    titleEn: titleEn,
+    titleBn: titleBn,
+    bodyEn: bodyEn,
+    bodyBn: bodyBn,
+    publishedAt: publishedAt,
+    isRead: isRead,
+    attachmentUrl: attachmentUrl,
+  );
 }

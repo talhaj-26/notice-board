@@ -56,5 +56,8 @@
   "swipeHint": "পড়ার অবস্থা বদলাতে কার্ডে সোয়াইপ করুন",
   "reset": "সব সুইচ রিসেট করুন",
   "allCategories": "সব বিভাগ",
-  "reloadNotices": "নোটিশ রিলোড করুন"
+  "reloadNotices": "নোটিশ রিলোড করুন",
+  "emptyFeed": "খালি ফিড ফেরত দিন",
+  "emptyFeedSub": "API-তে কোনো নোটিশ না থাকলে যেমন দেখায়",
+  "clearFilters": "ফিল্টার মুছুন"
 }

@@ -13,7 +13,8 @@ Future<Map<String, dynamic>> _json(
 ) async {
   final body = await adapter.fetch(options, null, null);
   expect(body.statusCode, 200);
-  return jsonDecode(utf8.decode((await body.stream.first))) as Map<String, dynamic>;
+  return jsonDecode(utf8.decode((await body.stream.first)))
+      as Map<String, dynamic>;
 }
 
 void main() {
@@ -32,13 +33,35 @@ void main() {
   test('feed contains 12 bilingual notices and 7 unread', () async {
     final data = await _json(adapter, RequestOptions(path: '/notices'));
     final notices = data['notices'] as List<dynamic>;
+    final asset = jsonDecode(
+      await File('assets/data/notices.json').readAsString(),
+    ) as Map<String, dynamic>;
 
     expect(notices, hasLength(12));
-    expect(
-      notices.where((notice) => notice['is_read'] == false),
-      hasLength(7),
-    );
+    expect(notices.where((notice) => notice['is_read'] == false), hasLength(7));
     expect(notices.first['title_bn'], isNotEmpty);
+    expect(data['server_time'], asset['server_time']);
+  });
+
+  test('empty feed switch returns no notices', () async {
+    DebugSettings.instance.emptyFeed.value = true;
+
+    final data = await _json(adapter, RequestOptions(path: '/notices'));
+
+    expect(data['notices'], isEmpty);
+  });
+
+  test('one-shot fetch failure is consumed exactly once', () async {
+    DebugSettings.instance.failNextFetch.value = true;
+
+    expect(
+      () => adapter.fetch(RequestOptions(path: '/notices'), null, null),
+      throwsA(isA<MockServerException>()),
+    );
+
+    final data = await _json(adapter, RequestOptions(path: '/notices'));
+    expect(data['notices'], isNotEmpty);
+    expect(DebugSettings.instance.failNextFetch.value, isFalse);
   });
 
   test('unread filter returns only unread notices', () async {

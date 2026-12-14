@@ -5,8 +5,8 @@ enum NoticeCategory { classes, exams, general }
 
 extension NoticeCategoryX on NoticeCategory {
   String get labelKey => switch (this) {
-        NoticeCategory.classes => 'classCategory',
-        NoticeCategory.exams => 'examCategory',
-        NoticeCategory.general => 'generalCategory',
-      };
+    NoticeCategory.classes => 'classCategory',
+    NoticeCategory.exams => 'examCategory',
+    NoticeCategory.general => 'generalCategory',
+  };
 }

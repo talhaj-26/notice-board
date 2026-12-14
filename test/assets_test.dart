@@ -5,10 +5,12 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('English and Bangla catalogues have the same keys', () {
-    final english = jsonDecode(File('assets/lang/en.json').readAsStringSync())
-        as Map<String, dynamic>;
-    final bangla = jsonDecode(File('assets/lang/bn.json').readAsStringSync())
-        as Map<String, dynamic>;
+    final english = jsonDecode(
+      File('assets/lang/en.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
+    final bangla = jsonDecode(
+      File('assets/lang/bn.json').readAsStringSync(),
+    ) as Map<String, dynamic>;
 
     expect(english.keys.toSet(), equals(bangla.keys.toSet()));
     expect(english['appTitle'], isNotEmpty);

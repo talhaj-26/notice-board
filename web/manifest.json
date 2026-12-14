@@ -1,6 +1,6 @@
 {
-    "name": "product_engineer",
-    "short_name": "product_engineer",
+    "name": "Notice Board",
+    "short_name": "Notice Board",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

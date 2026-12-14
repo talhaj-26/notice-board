@@ -56,5 +56,8 @@
   "swipeHint": "Swipe a card to change its read state",
   "reset": "Reset all switches",
   "allCategories": "All categories",
-  "reloadNotices": "Reload notices"
+  "reloadNotices": "Reload notices",
+  "emptyFeed": "Return an empty feed",
+  "emptyFeedSub": "Shows the empty state as if the API had no notices",
+  "clearFilters": "Clear filters"
 }

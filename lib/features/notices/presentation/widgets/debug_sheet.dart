@@ -17,7 +17,7 @@ class DebugSheet extends ConsumerWidget {
     final colors = Theme.of(context).colorScheme;
 
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(
           AppSpacing.lg,
           AppSpacing.md,
@@ -46,9 +46,8 @@ class DebugSheet extends ConsumerWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(
               'debugIntro'.tr(),
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: colors.onSurfaceVariant,
-                  ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: colors.onSurfaceVariant),
             ),
             const SizedBox(height: AppSpacing.md),
             _Switch(
@@ -70,6 +69,11 @@ class DebugSheet extends ConsumerWidget {
               notifier: settings.offline,
               title: 'offlineMode'.tr(),
               subtitle: 'offlineModeSub'.tr(),
+            ),
+            _Switch(
+              notifier: settings.emptyFeed,
+              title: 'emptyFeed'.tr(),
+              subtitle: 'emptyFeedSub'.tr(),
             ),
             const SizedBox(height: AppSpacing.md),
             Row(

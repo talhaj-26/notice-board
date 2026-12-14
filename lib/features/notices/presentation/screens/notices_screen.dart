@@ -4,6 +4,7 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/l10n/count_format.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/theme_controller.dart';
 import '../../domain/entities/notice.dart';
@@ -24,10 +25,10 @@ class NoticesScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final asyncState = ref.watch(noticesControllerProvider);
     final notifier = ref.read(noticesControllerProvider.notifier);
-    final unreadCount = asyncState.value?.notices
-            .where((notice) => !notice.isRead)
-            .length ??
-        0;
+    final themeMode = ref.watch(themeModeControllerProvider);
+    final unreadCount =
+        asyncState.value?.notices.where((notice) => !notice.isRead).length ?? 0;
+    final unreadLabel = formatCount(context, unreadCount);
 
     ref.listen(noticesControllerProvider, (previous, next) {
       final failure = next.value?.failure;
@@ -41,8 +42,7 @@ class NoticesScreen extends ConsumerWidget {
             content: Text('saveFailed'.tr()),
             action: SnackBarAction(
               label: 'saveFailedAction'.tr(),
-              onPressed: () =>
-                  unawaited(notifier.retrySave()),
+              onPressed: () => unawaited(notifier.retrySave()),
             ),
           ),
         );
@@ -53,10 +53,10 @@ class NoticesScreen extends ConsumerWidget {
         title: Text('notices'.tr()),
         actions: [
           IconButton(
-            tooltip: 'unreadBadge'.tr(args: ['$unreadCount']),
+            tooltip: 'unreadBadge'.tr(args: [unreadLabel]),
             icon: Badge(
               isLabelVisible: unreadCount > 0,
-              label: Text('$unreadCount'),
+              label: Text(unreadLabel),
               child: const Icon(Icons.notifications_none),
             ),
             onPressed: () => notifier.setFilter(NoticeFilter.unread),
@@ -73,7 +73,11 @@ class NoticesScreen extends ConsumerWidget {
           ),
           IconButton(
             tooltip: 'theme'.tr(),
-            icon: const Icon(Icons.brightness_6_outlined),
+            icon: Icon(switch (themeMode) {
+              ThemeMode.system => Icons.brightness_auto_outlined,
+              ThemeMode.light => Icons.light_mode_outlined,
+              ThemeMode.dark => Icons.dark_mode_outlined,
+            }),
             onPressed: () =>
                 ref.read(themeModeControllerProvider.notifier).cycle(),
           ),
@@ -89,9 +93,8 @@ class NoticesScreen extends ConsumerWidget {
       ),
       body: asyncState.when(
         loading: () => const SkeletonNoticeList(),
-        error: (_, _) => NoticesErrorView(
-          onRetry: () => unawaited(notifier.retryFetch()),
-        ),
+        error: (_, _) =>
+            NoticesErrorView(onRetry: () => unawaited(notifier.retryFetch())),
         data: (state) => _NoticeList(state: state),
       ),
     );
@@ -106,13 +109,17 @@ class _NoticeList extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final notifier = ref.read(noticesControllerProvider.notifier);
-    final visible = state.notices.where((notice) {
-      if (state.filter == NoticeFilter.unread && notice.isRead) return false;
-      if (state.category != null && notice.category != state.category) {
-        return false;
-      }
-      return true;
-    }).toList(growable: false);
+    final visible = state.notices
+        .where((notice) {
+          if (state.filter == NoticeFilter.unread && notice.isRead) {
+            return false;
+          }
+          if (state.category != null && notice.category != state.category) {
+            return false;
+          }
+          return true;
+        })
+        .toList(growable: false);
 
     final unreadCount = state.notices.where((n) => !n.isRead).length;
     final hasFilters =
@@ -150,14 +157,16 @@ class _NoticeList extends ConsumerWidget {
                           titleKey: state.filter == NoticeFilter.unread
                               ? 'emptyUnreadTitle'
                               : hasFilters
-                                  ? 'emptyFilteredTitle'
-                                  : 'emptyAllTitle',
+                              ? 'emptyFilteredTitle'
+                              : 'emptyAllTitle',
                           bodyKey: state.filter == NoticeFilter.unread
                               ? 'emptyUnreadBody'
                               : hasFilters
-                                  ? 'emptyFilteredBody'
-                                  : 'emptyAllBody',
-                          onClearFilters: hasFilters ? notifier.clearFilters : null,
+                              ? 'emptyFilteredBody'
+                              : 'emptyAllBody',
+                          onClearFilters: hasFilters
+                              ? notifier.clearFilters
+                              : null,
                         ),
                       ),
                     ],
@@ -198,12 +207,16 @@ class _SwipeableNotice extends ConsumerWidget {
 
     return Dismissible(
       key: ValueKey('${notice.id}-$read-$pending'),
-      direction: read ? DismissDirection.endToStart : DismissDirection.startToEnd,
+      direction: read
+          ? DismissDirection.endToStart
+          : DismissDirection.startToEnd,
       background: Container(
         alignment: read ? Alignment.centerRight : Alignment.centerLeft,
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
         decoration: BoxDecoration(
-          color: read ? colors.surfaceContainerHighest : colors.primaryContainer,
+          color: read
+              ? colors.surfaceContainerHighest
+              : colors.primaryContainer,
           borderRadius: BorderRadius.circular(AppRadius.md),
         ),
         child: Icon(
@@ -219,12 +232,10 @@ class _SwipeableNotice extends ConsumerWidget {
           ..hideCurrentSnackBar()
           ..showSnackBar(
             SnackBar(
-              content: Text(
-                (target ? 'markedRead' : 'markedUnread').tr(),
-              ),
+              content: Text((target ? 'markedRead' : 'markedUnread').tr()),
               action: SnackBarAction(
                 label: 'undo'.tr(),
-                onPressed: () => unawaited(notifier.setRead(notice.id, read)),
+                onPressed: () => unawaited(notifier.undoRead(notice.id, read)),
               ),
             ),
           );

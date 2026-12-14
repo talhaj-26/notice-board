@@ -1,6 +1,7 @@
 import 'package:easy_localization/easy_localization.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/l10n/count_format.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../domain/entities/notice_category.dart';
 import '../../domain/entities/notice_filter.dart';
@@ -43,7 +44,7 @@ class NoticeFilters extends StatelessWidget {
             ChoiceChip(
               avatar: Badge(
                 isLabelVisible: unreadCount > 0,
-                label: Text('$unreadCount'),
+                label: Text(formatCount(context, unreadCount)),
                 backgroundColor: colors.primary,
                 textColor: colors.onPrimary,
                 child: Icon(

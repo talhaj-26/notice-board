@@ -59,7 +59,7 @@ class EmptyNoticesView extends StatelessWidget {
               const SizedBox(height: AppSpacing.lg),
               OutlinedButton(
                 onPressed: onClearFilters,
-                child: Text('all'.tr()),
+                child: Text('clearFilters'.tr()),
               ),
             ],
           ],

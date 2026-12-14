@@ -59,6 +59,31 @@ create three meaningful git commits.
 
 ---
 
+## Prompt 5 — সম্পূর্ণ পুনঃবিশ্লেষণ অনুরোধ (verbatim)
+
+```
+ekhon full project ti punoreai shompurno rupe analysis koro,
+kothao kono bug ase ki na?
+kothao kono error ase ki na?
+kothao kono hard coded kora ase ki na?
+pdf er shokol requirment purno koreso ki na?
+kono kicu miss hoyese ki na?
+
+e shokol kicu solve kore final report dibe,
+green signal....
+```
+
+**ফলাফল:** পুরো কোডবেস পুনরায় পর্যালোচনা করা হয় এবং নিচের সমস্যাগুলো ধরে ঠিক করা হয়:
+- read-state persistence: `applyReadFlags` আগে `ensureLoaded()` অপেক্ষা করত না;
+- rollback: `!read` এর বদলে আগের `isRead` মান ফিরিয়ে আনা;
+- swipe-এর পর দ্রুত Undo চাপলে pending save-এর কারণে অনুরোধটি বাদ পড়ত — এখন `undoRead` pending save-এর জন্য অপেক্ষা করে;
+- mark-all চলাকালীন pending save থাকলে সেটিও guard করা;
+- adapter-এ hard-coded `server_time` — এখন JSON asset থেকে;
+- Empty state আলাদাভাবে দেখানোর debug switch (`Return an empty feed`) যোগ;
+- বাংলায় ইংরেজি অঙ্কের বদলে বাংলা অঙ্ক (`intl`);
+- `clearFilters` localization key, theme icon per mode, debug sheet scrollable;
+- `dart format` প্রয়োগ, app display name ও web title, README requirements checklist।
+
 ### মন্তব্য
 
-বাস্তব ব্যবহারকারীর পক্ষ থেকে শুধু **Prompt 1** এসেছে। Prompt 2–4 হলো সেই একই অনুরোধ পূরণের জন্য agent-এর অভ্যন্তরীণ কাজের নির্দেশনা, স্বচ্ছতার জন্য এখানে লেখা হলো। কোনো বাহ্যিক AI API/key ব্যবহার করা হয়নি; সব কাজ agent নিজেই করেছে।
+বাস্তব ব্যবহারকারীর পক্ষ থেকে **Prompt 1** ও **Prompt 5** এসেছে। Prompt 2–4 হলো সেই একই অনুরোধ পূরণের জন্য agent-এর অভ্যন্তরীণ কাজের নির্দেশনা, স্বচ্ছতার জন্য এখানে লেখা হলো। কোনো বাহ্যিক AI API/key ব্যবহার করা হয়নি; সব কাজ agent নিজেই করেছে।

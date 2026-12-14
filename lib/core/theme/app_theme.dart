@@ -11,16 +11,17 @@ abstract final class AppTheme {
 
   static ThemeData _build(Brightness brightness) {
     final isDark = brightness == Brightness.dark;
-    final scheme = ColorScheme.fromSeed(
-      seedColor: AppColors.teal,
-      brightness: brightness,
-      primary: isDark ? AppColors.tealDark : AppColors.teal,
-      error: AppColors.danger,
-      surfaceTint: isDark ? AppColors.tealDark : AppColors.teal,
-    ).copyWith(
-      // A hint of the brief's mist tint on light surfaces.
-      surface: isDark ? schemeSurfaceDark : Colors.white,
-    );
+    final scheme =
+        ColorScheme.fromSeed(
+          seedColor: AppColors.teal,
+          brightness: brightness,
+          primary: isDark ? AppColors.tealDark : AppColors.teal,
+          error: AppColors.danger,
+          surfaceTint: isDark ? AppColors.tealDark : AppColors.teal,
+        ).copyWith(
+          // A hint of the brief's mist tint on light surfaces.
+          surface: isDark ? schemeSurfaceDark : Colors.white,
+        );
 
     final base = ThemeData(colorScheme: scheme, useMaterial3: true);
 

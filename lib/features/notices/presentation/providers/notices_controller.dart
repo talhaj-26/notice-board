@@ -16,6 +16,10 @@ class NoticesController extends _$NoticesController {
   bool _refreshing = false;
   int _sequence = 0;
 
+  /// In-flight saves per notice, so an Undo can wait for the swipe save
+  /// instead of being silently dropped by the double-tap guard.
+  final Map<String, Future<void>> _inFlight = {};
+
   @override
   Future<NoticesState> build() async {
     final repository = await ref.watch(noticesRepositoryProvider.future);
@@ -29,14 +33,14 @@ class NoticesController extends _$NoticesController {
   // Filters
   // ------------------------------------------------------------------
 
-  void setFilter(NoticeFilter filter) => _patch((s) => s.copyWith(filter: filter));
+  void setFilter(NoticeFilter filter) =>
+      _patch((s) => s.copyWith(filter: filter));
 
   void setCategory(NoticeCategory? category) =>
       _patch((s) => s.copyWith(category: category));
 
-  void clearFilters() => _patch(
-        (s) => s.copyWith(filter: NoticeFilter.all, category: null),
-      );
+  void clearFilters() =>
+      _patch((s) => s.copyWith(filter: NoticeFilter.all, category: null));
 
   // ------------------------------------------------------------------
   // Expansion + optimistic saves
@@ -59,18 +63,23 @@ class NoticesController extends _$NoticesController {
   }
 
   Future<void> setRead(String id, bool read) => _saveRead(
-        id,
-        read: read,
-        operation: read ? SaveOperation.markOne : SaveOperation.markUnread,
-      );
+    id,
+    read: read,
+    operation: read ? SaveOperation.markOne : SaveOperation.markUnread,
+  );
 
   Future<void> markRead(String id) => setRead(id, true);
 
-  Future<void> markUnread(String id) => _saveRead(
-        id,
-        read: false,
-        operation: SaveOperation.markUnread,
-      );
+  Future<void> markUnread(String id) =>
+      _saveRead(id, read: false, operation: SaveOperation.markUnread);
+
+  /// Reverses an earlier change, waiting for a still-running save first so
+  /// a quick Undo tap is never ignored.
+  Future<void> undoRead(String id, bool previous) async {
+    final pending = _inFlight[id];
+    if (pending != null) await pending;
+    await setRead(id, previous);
+  }
 
   Future<void> _saveRead(
     String id, {
@@ -84,14 +93,40 @@ class NoticesController extends _$NoticesController {
       return;
     }
 
-    _patch((s) => s.copyWith(
-          notices: [
-            for (final notice in s.notices)
-              notice.id == id ? notice.copyWith(isRead: read) : notice,
-          ],
-          pendingIds: {...s.pendingIds, id},
-        ));
+    final notice = current.notices.where((item) => item.id == id).firstOrNull;
+    if (notice == null || notice.isRead == read) return;
+    final previousRead = notice.isRead;
 
+    _patch(
+      (s) => s.copyWith(
+        notices: [
+          for (final item in s.notices)
+            item.id == id ? item.copyWith(isRead: read) : item,
+        ],
+        pendingIds: {...s.pendingIds, id},
+      ),
+    );
+
+    final save = _persistRead(
+      id,
+      read: read,
+      previousRead: previousRead,
+      operation: operation,
+    );
+    _inFlight[id] = save;
+    try {
+      await save;
+    } finally {
+      _inFlight.remove(id);
+    }
+  }
+
+  Future<void> _persistRead(
+    String id, {
+    required bool read,
+    required bool previousRead,
+    required SaveOperation operation,
+  }) async {
     try {
       final repository = await ref.read(noticesRepositoryProvider.future);
       if (read) {
@@ -101,55 +136,65 @@ class NoticesController extends _$NoticesController {
       }
       _patch((s) => s.copyWith(pendingIds: {...s.pendingIds}..remove(id)));
     } catch (_) {
-      _patch((s) => s.copyWith(
-            notices: [
-              for (final notice in s.notices)
-                notice.id == id ? notice.copyWith(isRead: !read) : notice,
-            ],
-            pendingIds: {...s.pendingIds}..remove(id),
-            failure: PendingFailure(
-              operation: operation,
-              noticeId: id,
-              sequence: ++_sequence,
-            ),
-          ));
+      _patch(
+        (s) => s.copyWith(
+          notices: [
+            for (final item in s.notices)
+              item.id == id ? item.copyWith(isRead: previousRead) : item,
+          ],
+          pendingIds: {...s.pendingIds}..remove(id),
+          failure: PendingFailure(
+            operation: operation,
+            noticeId: id,
+            sequence: ++_sequence,
+          ),
+        ),
+      );
     }
   }
 
   Future<void> markAllRead() async {
     final current = state.value;
-    if (current == null || current.isMarkingAll) return;
+    if (current == null ||
+        current.isMarkingAll ||
+        current.pendingIds.isNotEmpty) {
+      return;
+    }
     final unreadIds = current.notices
         .where((notice) => !notice.isRead)
         .map((notice) => notice.id)
         .toList(growable: false);
     if (unreadIds.isEmpty) return;
 
-    _patch((s) => s.copyWith(
-          notices: [
-            for (final notice in s.notices) notice.copyWith(isRead: true),
-          ],
-          isMarkingAll: true,
-        ));
+    _patch(
+      (s) => s.copyWith(
+        notices: [
+          for (final notice in s.notices) notice.copyWith(isRead: true),
+        ],
+        isMarkingAll: true,
+      ),
+    );
 
     try {
       final repository = await ref.read(noticesRepositoryProvider.future);
       await repository.markAllRead();
       _patch((s) => s.copyWith(isMarkingAll: false));
     } catch (_) {
-      _patch((s) => s.copyWith(
-            notices: [
-              for (final notice in s.notices)
-                unreadIds.contains(notice.id)
-                    ? notice.copyWith(isRead: false)
-                    : notice,
-            ],
-            isMarkingAll: false,
-            failure: PendingFailure(
-              operation: SaveOperation.markAll,
-              sequence: ++_sequence,
-            ),
-          ));
+      _patch(
+        (s) => s.copyWith(
+          notices: [
+            for (final notice in s.notices)
+              unreadIds.contains(notice.id)
+                  ? notice.copyWith(isRead: false)
+                  : notice,
+          ],
+          isMarkingAll: false,
+          failure: PendingFailure(
+            operation: SaveOperation.markAll,
+            sequence: ++_sequence,
+          ),
+        ),
+      );
     }
   }
 
