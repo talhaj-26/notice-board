@@ -84,6 +84,28 @@ green signal....
 - `clearFilters` localization key, theme icon per mode, debug sheet scrollable;
 - `dart format` প্রয়োগ, app display name ও web title, README requirements checklist।
 
+## Prompt 6 — বাংলা localization exception ও GitHub publish (verbatim, সংক্ষিপ্ত)
+
+```
+ami ekjon bangali hoye jodi language change kore bangla language app ti use ad dekhte chai
+tokhon amon exception dile kivabe kaj korbo?
+
+egulo solve koro ar ami tumake amar git hub url diye dicci, tumi amar git hub e new repository
+create koro perfectly shundor description likhe ei project ta upload kore deo, then live link
+create kore oi link ta amar lagbe.
+
+https://github.com/talhaj-26
+```
+
+সাথে Flutter-এর runtime warning:
+`This application's locale, bn, is not supported by all of its localization delegates.`
+
+**ফলাফল:**
+- `flutter_localizations` + `cupertino_ui` যোগ করে `GlobalMaterialLocalizations`, `GlobalWidgetsLocalizations`, `GlobalCupertinoLocalizations` delegate যুক্ত করা হয় (easy_localization-এর default delegate শুধু ইংরেজি সমর্থন করত);
+- `test/localization_test.dart`-এ en/bn-এর জন্য regression test;
+- GitHub-এ `talhaj-26/notice-board` রিপো তৈরি, প্রজেক্ট পুশ, `gh-pages`-এ web build ডিপ্লয় ও GitHub Pages চালু;
+- লাইভ লিংক: https://talhaj-26.github.io/notice-board/
+
 ### মন্তব্য
 
 বাস্তব ব্যবহারকারীর পক্ষ থেকে **Prompt 1** ও **Prompt 5** এসেছে। Prompt 2–4 হলো সেই একই অনুরোধ পূরণের জন্য agent-এর অভ্যন্তরীণ কাজের নির্দেশনা, স্বচ্ছতার জন্য এখানে লেখা হলো। কোনো বাহ্যিক AI API/key ব্যবহার করা হয়নি; সব কাজ agent নিজেই করেছে।

@@ -1,5 +1,8 @@
 # Notice Board — Notice 101 Assessment
 
+> **Live demo:** https://talhaj-26.github.io/notice-board/
+> **Repository:** https://github.com/talhaj-26/notice-board
+
 Flutter-এ তৈরি একটি ছোট **নোটিশ বোর্ড** অ্যাপ। শিক্ষার্থীরা নোটিশ দেখবে, অপঠিত নোটিশ সহজে চেনা যাবে, কোনো নোটিশে ট্যাপ করলে সেটি **সেই জায়গাতেই খুলে যাবে** এবং সাথে সাথে পড়া হিসেবে চিহ্নিত হবে। সংরক্ষণ ব্যর্থ হলে পরিবর্তন **ভদ্রভাবে ফিরিয়ে আনা হবে** এবং Retry সহ একটি snackbar দেখানো হবে।
 
 সম্পূর্ণ AI usage log আলাদা ফাইলেও আছে: [`AI_USAGE_LOG.md`](AI_USAGE_LOG.md)
@@ -214,7 +217,24 @@ Attached file: `C:\Users\B-9\Desktop\Assessment Brief.pdf`
 
 ---
 
-## ১০। যাচাই
+## ১০। ডিপ্লয় (GitHub Pages)
+
+```powershell
+# এক কমান্ডে web build + gh-pages-এ publish
+.\tool\deploy_web.ps1
+```
+
+অথবা হাতে:
+
+```bash
+flutter build web --release --base-href /notice-board/
+# build/web ফোল্ডার gh-pages ব্রাঞ্চে পুশ করুন (.nojekyll সহ)
+```
+
+GitHub রিপো: `https://github.com/talhaj-26/notice-board`
+লাইভ সাইট: `https://talhaj-26.github.io/notice-board/`
+
+## ১১। যাচাই
 
 - `flutter analyze` → **No issues found**
 - `flutter test` → **14 tests passed** (adapter, controller rollback/undo, asset parity)
