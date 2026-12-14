@@ -1,7 +1,11 @@
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
 import 'package:easy_localization/easy_localization.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'core/theme/app_theme.dart';
 import 'core/theme/theme_controller.dart';
@@ -34,7 +38,15 @@ class NoticeBoardApp extends ConsumerWidget {
           theme: AppTheme.light(),
           darkTheme: AppTheme.dark(),
           themeMode: themeMode,
-          localizationsDelegates: localizedContext.localizationDelegates,
+          localizationsDelegates: [
+            ...localizedContext.localizationDelegates,
+            // Material/Cupertino/Widgets delegates that actually support
+            // Bangla (the defaults bundled by easy_localization are English
+            // only, which throws for bn).
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
           supportedLocales: localizedContext.supportedLocales,
           locale: localizedContext.locale,
           routerConfig: _router,
